@@ -1,0 +1,15 @@
+1.first step
+  npm init -y
+
+2.make app.js
+ npm i express nodemon 
+ npm install nodemon (how to run- npx nodemon filename)
+
+3.what is GET, POST, PUT, and DELETE
+ -In backend development (Node.js + Express.js), GET, POST, PUT, and DELETE are called HTTP
+  Methods or HTTP Request Methods.
+
+  GET -GET is used to retrieve or read data from the database.
+  POST -POST is used to create or insert new data into the database.
+  PUT - PUT is used to update existing data.
+  DELETE – Remove data
