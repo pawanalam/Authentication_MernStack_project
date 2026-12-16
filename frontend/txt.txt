@@ -1,0 +1,7 @@
+1. first create react library
+ -npm create vite@latest (project file name)
+
+2.routing 
+ -npm i recnpm install react-router-dom
+
+3.npm i for axios -fecting Methods

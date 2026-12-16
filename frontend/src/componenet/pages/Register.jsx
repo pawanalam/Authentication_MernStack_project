@@ -1,17 +1,58 @@
 import React from 'react'
 import './Register.css'
+import { useState } from 'react'
+import { useNavigate } from "react-router-dom";
 
 export default function Register() {
-    const registerSubmit = (e)=>{
-      
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [emailError, setEmailError] = useState("");
+
+    const navigate = useNavigate()
+
+    const registerSubmit = async (e) => {
+        e.preventDefault();
+
+        const userData = {
+            name: name,
+            email: email,
+            password: password
+        }
+
+        try {
+            const response = await fetch("http://localhost:3000/api/auth/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(userData)
+            })
+
+            const data = await response.json();
+            console.log(data);
+
+            if (response.ok) {
+                alert(data.message);
+                navigate("/login")
+            } else {
+                setEmailError(data.message)
+            }
+
+        } catch (error) {
+
+
+            console.log("Error:", error);
+        }
     }
     return (
         <main className="register-page">
             <section className="register-card" aria-labelledby="register-title">
                 <header className="register-heading">
                     <h1 id="register-title">Create your account</h1>
-                    <p>Fill in your details to get started.</p>
-                </header>
+                    <p style={{ color: "red" }}>{emailError}</p>
+
+                </header>   
 
                 <form className="register-form" onSubmit={registerSubmit}>
                     <label htmlFor="register-name">Full name</label>
@@ -22,6 +63,8 @@ export default function Register() {
                         placeholder="Your name"
                         autoComplete="name"
                         required
+                        value={name}
+                        onChange={(e) => { setName(e.target.value) }}
                     />
 
                     <label htmlFor="register-email">Email address</label>
@@ -32,6 +75,8 @@ export default function Register() {
                         placeholder="you@example.com"
                         autoComplete="email"
                         required
+                        value={email}
+                        onChange={(e) => { setEmail(e.target.value) }}
                     />
 
                     <label htmlFor="register-password">Password</label>
@@ -42,6 +87,8 @@ export default function Register() {
                         placeholder="Create a password"
                         autoComplete="new-password"
                         required
+                        value={password}
+                        onChange={(e) => { setPassword(e.target.value) }}
                     />
 
                     <button type="submit">Create account</button>

@@ -4,17 +4,37 @@ const User = require("../models/schema")
 const register = async (req, res) => {
 
     try {
-        res.status(200).json({ mesage: req.body });
-        let data = User(req.body);
-        await data.save().then(() => { console.log("data save "); }).catch(() => {
-            console.log("data not save ");
 
-        })
+        // Receive data from frontend
+        // console.log(req.body); // to check data in terminal
 
-        console.log(req.body);
+        // Get email from frontend using distructuring
+        let {email}=req.body;
+
+        const checkEmail = await User.findOne({email:email})
+
+        if(checkEmail){
+            res.status(409).json({
+                message: "Email already exists"
+            })
+        }
+
+        let data = new User(req.body);
+
+        // Save data in MongoDB
+        await data.save();
+
+        res.status(201).json({
+            message: "Registration successful"
+        });
+
 
     } catch (error) {
-        console.log(error);
+        res.status(500).json({
+            message: "server error",
+            error: error.message
+
+        })
 
     }
 }
