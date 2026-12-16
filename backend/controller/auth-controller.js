@@ -3,8 +3,10 @@ const register = async (req, res) => {
 
     try {
         console.log("NEW REGISTER CONTROLLER RUNNING");
-        res.status(200).send("hellow");
-
+        // res.status(200).send("hellow");
+        console.log(req.body);
+        res.status(200).json({ mesage: req.body });
+               
     } catch (error) {
         console.log(error);
 

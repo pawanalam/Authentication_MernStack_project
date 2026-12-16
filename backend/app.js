@@ -11,12 +11,13 @@ const port = 3000;
 const router = require("./Router/auth-router");
 
 // routing concept 
-app.use("/api/auth",router)
+app.use("/api/auth", router)
 
+// MODDLEWARE 
 // is middleware used in Express.js to parse incoming JSON data from the request body.
 // app.use(bodyparse.json())
 // This middleware helps Express read JSON data sent by the frontend in the request body.
-// app.use(express.json())
+app.use(express.json());
 // Allows frontend-backend communication across origins.
 // This middleware helps Express read JSON data sent by the frontend in the request body.
 // app.use(cors());
