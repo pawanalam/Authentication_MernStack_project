@@ -9,12 +9,16 @@ const register = async (req, res) => {
         // console.log(req.body); // to check data in terminal
 
         // Get email from frontend using distructuring
-        let {email}=req.body;
+        let { email } = req.body;
 
-        const checkEmail = await User.findOne({email:email})
+        // if duplicatee email come 
+        const checkEmail = await User.findOne({ email: email })
 
-        if(checkEmail){
-            res.status(409).json({
+        if (checkEmail) {
+            // why use retuurn - return does two things:
+            // - Sends the response to the frontend.
+            // - Immediately stops executing the current function.
+            return res.status(409).json({
                 message: "Email already exists"
             })
         }
@@ -39,7 +43,14 @@ const register = async (req, res) => {
     }
 }
 
-// "/home"
+"/login"
+const login = async (req, res) => {
+
+    console.log(req.body);
+
+}
+
+// "/home" 
 const home = async (req, res) => {
 
     try {
@@ -55,4 +66,4 @@ const home = async (req, res) => {
 
 }
 
-module.exports = { register, home }
+module.exports = { register, home, login }

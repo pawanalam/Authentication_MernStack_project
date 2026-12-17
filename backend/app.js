@@ -20,8 +20,8 @@ app.use(cors());
 // routing concept 
 app.use("/api/auth", router)
 
-
-
+// Connect MongoDB and start server
+ConnectDb();
 
 app.listen(port, () => {
     console.log(`server is connected..${port}`);

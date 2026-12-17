@@ -10,4 +10,4 @@ const mongodb = async() => {
         })
 }
 
-module.exports = mongodb();
+module.exports = mongodb;

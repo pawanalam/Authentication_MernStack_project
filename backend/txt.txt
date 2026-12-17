@@ -1,9 +1,11 @@
 1.first step
   npm init -y
 
-2.make app.js
- npm i express nodemon 
- npm install nodemon (how to run- npx nodemon filename)
+2.create app.js
+ -npm i express (run - node filename) 
+
+ after download nodemon 
+  -npm install nodemon (how to run- npx nodemon filename)
 
 4.database
  -npm i mongoose
