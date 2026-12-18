@@ -43,10 +43,42 @@ const register = async (req, res) => {
     }
 }
 
-"/login"
+// "/login"
 const login = async (req, res) => {
 
-    console.log(req.body);
+    // console.log(req.body);
+
+    try {
+
+        let { email } = req.body //distructure 
+        let password = req.body.password //not distructure 
+
+        // const checkEmail = await User.findOne({ email: email });
+        const userExist = await User.findOne({ email })
+
+        if (!userExist || userExist.password !== password) {
+            return res.status(401).json({
+                message: "invalid email or password"
+            })
+        }
+
+        return res.status(200).json({
+            message: "Login successful",
+            user: {
+                name: userExist.name,
+                email: userExist.email
+            }
+        })
+
+
+    } catch (error) {
+
+        res.status(500).json({
+            message: "Server error",
+            error: error.message
+        })
+
+    }
 
 }
 
@@ -54,16 +86,53 @@ const login = async (req, res) => {
 const home = async (req, res) => {
 
     try {
+        const users = await User.find();
 
-        res.json([
-            { name: "Pawan", age: 22 },
-            { name: "Rahul", age: 23 }
-        ]);
+        return res.status(200).json({
+            message: "Users fetched successfully",
+            users: users
+        });
+
     } catch (error) {
-        res.status(400).send({ msg: "page not fount" })
-
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
     }
 
 }
 
-module.exports = { register, home, login }
+const deleteUser = async (req, res) => {
+
+    try {
+        const id = req.params.id;
+
+        const user = await User.deleteOne({ _id: id });
+
+        // {
+        //     acknowledged: true, 
+        //         deletedCount: 0 
+        // }
+
+        // here we use user.deletedCount
+        if (user.deletedCount === 0) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "User deleted successfully"
+        })
+
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Server error",
+            error: error.message
+        });
+    }
+
+}
+
+module.exports = { register, home, login, deleteUser }

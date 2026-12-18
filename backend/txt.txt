@@ -23,3 +23,15 @@
   POST -POST is used to create or insert new data into the database.
   PUT - PUT is used to update existing data.
   DELETE – Remove data
+
+5.ERRORS
+-Common HTTP status codes
+ Status code	Meaning	When to use
+ 200	OK	Login successful, data fetched
+ 201	Created	New user registered successfully
+ 400	Bad Request	Invalid request data
+ 401	Unauthorized	Invalid login credentials
+ 403	Forbidden	User doesn't have permission
+ 404	Not Found	User or resource not found
+ 409	Conflict	Email already exists
+ 500	Internal Server Error	Backend server error

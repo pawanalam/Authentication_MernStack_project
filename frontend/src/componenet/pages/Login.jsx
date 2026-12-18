@@ -1,13 +1,17 @@
 import React, { useState } from 'react'
 import './Login.css'
+import { Link, useNavigate } from 'react-router-dom';
 
 export default function Login() {
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   const loginForm = async (e) => {
-       e.preventDefault();
+    e.preventDefault();
 
     try {
 
@@ -16,8 +20,21 @@ export default function Login() {
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({email:email, password:password})
+        body: JSON.stringify({ email: email, password: password })
       })
+
+      //do not forget the await 
+      const data = await response.json()
+
+      if (response.ok) {
+        alert(data.message)
+        // alert(data.user.name)
+        navigate("/home")
+
+      } else {
+
+        setError(data.message)
+      }
 
     } catch (error) {
 
@@ -26,13 +43,12 @@ export default function Login() {
     }
   }
 
-
   return (
     <main className="login-page">
       <section className="login-card" aria-labelledby="login-title">
         <div className="login-heading">
           <h1 id="login-title">Welcome back</h1>
-          <p>Sign in to your account to continue.</p>
+          <p style={{ color: "red" }}>{error}</p>
         </div>
 
         <form className="login-form" onSubmit={loginForm}>
@@ -58,13 +74,15 @@ export default function Login() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-
           />
 
           <button type="submit">Sign in</button>
         </form>
 
-        <p className="login-footer">Enter your details to sign in securely.</p>
+        <p>
+          Don't have an account?
+          <Link to="/"> Create Account</Link>
+        </p>
       </section>
     </main>
   )

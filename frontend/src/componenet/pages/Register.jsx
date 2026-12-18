@@ -1,7 +1,7 @@
 import React from 'react'
 import './Register.css'
 import { useState } from 'react'
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function Register() {
     const [name, setName] = useState("");
@@ -41,8 +41,7 @@ export default function Register() {
 
         } catch (error) {
 
-
-            console.log("Error:", error);
+            console.log("the Error is:", error);
         }
     }
     return (
@@ -52,7 +51,7 @@ export default function Register() {
                     <h1 id="register-title">Create your account</h1>
                     <p style={{ color: "red" }}>{emailError}</p>
 
-                </header>   
+                </header>
 
                 <form className="register-form" onSubmit={registerSubmit}>
                     <label htmlFor="register-name">Full name</label>
@@ -94,7 +93,10 @@ export default function Register() {
                     <button type="submit">Create account</button>
                 </form>
 
-                <p className="register-footer">Your information will be kept private.</p>
+                <p>
+                    Already have account?
+                    <Link to="/login">SignIn</Link>
+                </p>
             </section>
         </main>
     )
