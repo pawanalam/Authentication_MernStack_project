@@ -200,6 +200,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .user-card,
   .user-actions button {
     transition: none;
@@ -207,7 +208,219 @@
 }
 
 /* editUser ------------------------------------------------------------------- */
-.upadteUser{
-  border: 2px solid red;
-  padding: 100px;
+
+.update-user-overlay {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(17 24 39 / 48%);
+  backdrop-filter: blur(5px);
+  animation: update-user-fade-in 160ms ease-out;
+}
+
+.update-user-modal {
+  width: min(100%, 440px);
+  padding: 30px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(15 23 42 / 24%);
+  animation: update-user-rise-in 180ms ease-out;
+}
+
+.update-user-header {
+  margin-bottom: 26px;
+}
+
+.update-user-eyebrow {
+  color: #5268d8;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+.update-user-header h2 {
+  margin: 8px 0 6px;
+  color: #172033;
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+
+.update-user-header p {
+  margin: 0;
+  color: #667085;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.update-user-fields {
+  display: grid;
+  gap: 9px;
+}
+
+.update-user-fields label {
+  margin-top: 5px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.update-user-fields input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 1px solid #dfe4ee;
+  border-radius: 10px;
+  outline: none;
+  background: #fbfcff;
+  color: #172033;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.update-user-fields input:focus {
+  border-color: #7183ec;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(82 104 216 / 13%);
+}
+
+.update-user-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #edf0f5;
+}
+
+.update-user-actions button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.update-user-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.update-user-cancel {
+  border-color: #e2e6ef !important;
+  background: #fff;
+  color: #475467;
+}
+
+.update-user-cancel:hover {
+  background: #f8f9fc;
+}
+
+.update-user-save {
+  background: #5268d8;
+  color: #fff;
+  box-shadow: 0 5px 12px rgb(82 104 216 / 22%);
+}
+
+.update-user-save:hover {
+  background: #4359c5;
+}
+
+.update-user-actions button:focus-visible {
+  outline: 3px solid rgb(82 104 216 / 30%);
+  outline-offset: 2px;
+}
+
+@keyframes update-user-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes update-user-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .update-user-modal {
+    padding: 24px 20px;
+  }
+
+  .update-user-actions button {
+    flex: 1;
+    padding: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .update-user-overlay,
+  .update-user-modal,
+  .update-user-actions button,
+  .update-user-fields input {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+.success-message {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  background: #e8f9ee;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  padding: 14px 22px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  animation: slideIn 0.3s ease;
+}
+
+.success-message span {
+  background: #16a34a;
+  color: white;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }

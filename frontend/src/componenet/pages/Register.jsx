@@ -9,6 +9,9 @@ export default function Register() {
     const [password, setPassword] = useState("");
     const [emailError, setEmailError] = useState("");
 
+    const [message, setMessage] = useState("");
+
+
     const navigate = useNavigate()
 
     const registerSubmit = async (e) => {
@@ -33,8 +36,13 @@ export default function Register() {
             // console.log(data);
 
             if (response.ok) {
-                alert(data.message);
-                navigate("/login")
+                setMessage(data.message);
+
+                setTimeout(() => {
+                    setMessage("")
+                    navigate("/login")
+                }, 2000);
+
             } else {
                 setEmailError(data.message)
             }
@@ -98,6 +106,18 @@ export default function Register() {
                     <Link to="/login">SignIn</Link>
                 </p>
             </section>
+
+            {/* message ------------------------------------------------------------------- */}
+            {message ?
+                <div className="success-message">
+                    <span>✓</span>
+                    {message}
+                </div>
+
+                :
+                null
+            }
+
         </main>
     )
 }

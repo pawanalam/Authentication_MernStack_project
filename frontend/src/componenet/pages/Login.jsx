@@ -8,6 +8,8 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  const [message, setMessage] = useState("");
+
   const navigate = useNavigate();
 
   const loginForm = async (e) => {
@@ -30,9 +32,11 @@ export default function Login() {
       const data = await response.json()
 
       if (response.ok) {
-        alert(data.message)
-        // alert(data.user.name)
-        navigate("/home")
+        setMessage(data.message)
+        setTimeout(() => {
+          setMessage("")
+          navigate("/home")
+        }, 2000);
 
       } else {
 
@@ -87,6 +91,14 @@ export default function Login() {
           <Link to="/"> Create Account</Link>
         </p>
       </section>
+
+      {/* message ------------------------------------------------------------- */}
+      {message && (
+        <div className="success-message">
+          <span>✓</span>
+          {message}
+        </div>
+      )}
     </main>
   )
 }

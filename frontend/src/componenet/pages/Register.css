@@ -100,3 +100,45 @@
     padding: 30px 24px;
   }
 }
+
+.success-message {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  background: #e8f9ee;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  padding: 14px 22px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  z-index: 9999;
+  animation: slideIn 0.3s ease;
+}
+
+.success-message span {
+  background: #16a34a;
+  color: white;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

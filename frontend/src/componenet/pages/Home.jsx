@@ -31,9 +31,12 @@ export default function Home() {
             const data = await response.json();
 
             if (response.ok) {
-                alert(data.message);
-
+                setMessage(data.message);
                 setUsers(users.filter((item) => item._id !== id));
+                setTimeout(() => {
+                    setMessage("");
+                }, 3000);
+
             } else {
                 alert(data.message);
             }
@@ -46,12 +49,48 @@ export default function Home() {
     }
 
     // upadte user ------------------------------------------------------------------
+
     const [showPopup, setShowPopup] = useState(false);
     const [editId, setEditId] = useState("");
     const [editName, setEditName] = useState("");
     const [editEmail, setEditEmail] = useState("");
 
+    const [message, setMessage] = useState("");
+
     const updateUser = async () => {
+
+        const response = await fetch(`http://localhost:3000/api/auth/updateUser/${editId}`, {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name: editName,
+                email: editEmail
+            })
+        })
+
+        const data = await response.json();
+
+        if (response.ok) {
+            setMessage(data.message);
+
+            setShowPopup(false);
+            // do not miss this after execute 
+            getUser();
+
+            // Now the message will disappear automatically after 3 seconds.
+            setTimeout(() => {
+                setMessage("");
+            }, 3000);
+
+        } else {
+            alert(data.message);
+        }
+
 
     }
 
@@ -120,33 +159,64 @@ export default function Home() {
 
             {
                 showPopup && (
-                    <div className='upadteUser'>
-                        name:
-                        <input
-                            type="text"
-                            placeholder={editName}
-                            onChange={(e) => setEditName(e.target.value)}
-                        />
+                    <div className="update-user-overlay">
+                        <section
+                            className="update-user-modal"
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="update-user-title"
+                        >
+                            <div className="update-user-header">
+                                <span className="update-user-eyebrow">USER DETAILS</span>
+                                <h2 id="update-user-title">Edit user</h2>
+                                <p>Update this user's name and email address.</p>
+                            </div>
 
-                        email:
-                        <input
-                            type="text "
-                            placeholder={editEmail}
-                            onChange={(e) => setEditEmail(e.target.value)}
-                        />
+                            <div className="update-user-fields">
+                                <label htmlFor="edit-user-name">Name</label>
+                                <input
+                                    id="edit-user-name"
+                                    type="text"
+                                    value={editName}
+                                    onChange={(e) => setEditName(e.target.value)}
+                                />
 
-                        <button
-                            onClick={() =>
-                                setShowPopup(false)
-                            }
-                        >cancel</button>
-                        <button
-                            type="button"
-                            onClick={updateUser}
-                        >upadte</button>
+                                <label htmlFor="edit-user-email">Email address</label>
+                                <input
+                                    id="edit-user-email"
+                                    type="email"
+                                    value={editEmail}
+                                    onChange={(e) => setEditEmail(e.target.value)}
+                                />
+                            </div>
+
+                            <div className="update-user-actions">
+                                <button
+                                    className="update-user-cancel"
+                                    type="button"
+                                    onClick={() => setShowPopup(false)}
+                                >
+                                    Cancel
+                                </button>
+                                <button
+                                    className="update-user-save"
+                                    type="button"
+                                    onClick={updateUser}
+                                >
+                                    Save changes
+                                </button>
+                            </div>
+                        </section>
                     </div>
                 )
             }
+
+            {message && (
+                <div className="success-message">
+                    <span>✓</span>
+                    {message}
+                </div>
+            )}
 
         </main >
     )

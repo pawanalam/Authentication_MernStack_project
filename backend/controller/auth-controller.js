@@ -138,20 +138,31 @@ const deleteUser = async (req, res) => {
 
 const updateUser = async (req, res) => {
 
-    const id = req.body.id;
+    const id = req.params.id;
+    const { name, email } = req.body
 
-    const { name, password } = req.body
+    console.log(id, name, email);
 
-    console.log(id,name,password);
-    
-    // const user = User.updateOne(
-    //     { _id: id }, {
-    //     $set: {
-    //         name: name,
-    //         password: password
-    //     }
+    const user = await User.updateOne(
+        { _id: id }, {
+        $set: {
+            name: name,
+            email: email
+        }
+    })
 
-    // })
+    console.log(user);
+
+
+    if (user.matchedCount === 0) {
+        return res.status(404).json({
+            message: "User not found"
+        });
+    }
+
+    res.status(200).json({
+        message: "User updated successfully",
+    });
 }
 
 module.exports = { register, home, login, deleteUser, updateUser }

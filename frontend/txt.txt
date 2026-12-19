@@ -5,3 +5,12 @@
  -npm i recnpm install react-router-dom
 
 3.npm i for axios - fecting Methods
+
+4. what is useEffect
+ -Whenever you want to perform an operation after a component renders, you can use useEffect().
+  For example:
+   - Fetching data from a backend.
+   - Calling an API.
+   - Setting a timer.
+   - Adding event listeners.
+   - Synchronizing your component with external systems.
