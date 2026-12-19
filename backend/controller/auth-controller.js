@@ -102,6 +102,7 @@ const home = async (req, res) => {
 
 }
 
+//"/userDelete/:id"
 const deleteUser = async (req, res) => {
 
     try {
@@ -135,4 +136,22 @@ const deleteUser = async (req, res) => {
 
 }
 
-module.exports = { register, home, login, deleteUser }
+const updateUser = async (req, res) => {
+
+    const id = req.body.id;
+
+    const { name, password } = req.body
+
+    console.log(id,name,password);
+    
+    // const user = User.updateOne(
+    //     { _id: id }, {
+    //     $set: {
+    //         name: name,
+    //         password: password
+    //     }
+
+    // })
+}
+
+module.exports = { register, home, login, deleteUser, updateUser }

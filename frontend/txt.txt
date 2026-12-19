@@ -4,4 +4,4 @@
 2.routing 
  -npm i recnpm install react-router-dom
 
-3.npm i for axios -fecting Methods
+3.npm i for axios - fecting Methods

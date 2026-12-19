@@ -15,7 +15,7 @@ const ConnectDb = require(`./databse/db`);
 app.use(express.json());
 app.use(cors());
 
-// middleware ko hameshya app.use("/api/auth", router) isake uppar rakho
+// middleware la nemahami app.use("/api/auth", router) yachya varati thev.
 
 // routing concept 
 app.use("/api/auth", router)
