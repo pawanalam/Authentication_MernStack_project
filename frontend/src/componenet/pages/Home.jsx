@@ -211,6 +211,7 @@ export default function Home() {
                 )
             }
 
+{/* message page -------------------------------------------------------------------- */}
             {message && (
                 <div className="success-message">
                     <span>✓</span>
