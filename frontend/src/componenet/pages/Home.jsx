@@ -91,8 +91,16 @@ export default function Home() {
             alert(data.message);
         }
 
-
     }
+
+    // search bar -----------------------------------------------------------------
+
+    const [search, setSearch] = useState("");
+    const filteredUsers = users.filter((item) =>
+        item.name.toLowerCase().includes(search.toLowerCase())
+    );
+
+    console.log(filteredUsers);
 
 
     return (
@@ -104,12 +112,19 @@ export default function Home() {
                     <p className="home-subtitle">Browse and manage your users.</p>
                 </div>
                 <span className="user-count">{users.length} {users.length === 1 ? 'user' : 'users'}</span>
+
+                <input
+                    type="text"
+                    placeholder="Search user by name..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />
             </header>
 
-            {users.length > 0 ? (
+            {filteredUsers.length > 0 ? (
                 <>
                     <section className="user-grid" aria-label="All users">
-                        {users.map((user) => (
+                        {filteredUsers.map((user) => (
                             <>
                                 <article className="user-card" key={user._id}>
                                     <div className="user-card-top">
@@ -211,7 +226,7 @@ export default function Home() {
                 )
             }
 
-{/* message page -------------------------------------------------------------------- */}
+            {/* message page -------------------------------------------------------------------- */}
             {message && (
                 <div className="success-message">
                     <span>✓</span>

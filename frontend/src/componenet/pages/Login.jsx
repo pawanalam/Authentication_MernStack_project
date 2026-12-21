@@ -32,7 +32,7 @@ export default function Login() {
       const data = await response.json()
 
       if (response.ok) {
-        setMessage(data.message)
+        setMessage(data.user.name+": "+data.message)
         setTimeout(() => {
           setMessage("")
           navigate("/home")

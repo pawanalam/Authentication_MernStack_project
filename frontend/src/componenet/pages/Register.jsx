@@ -8,9 +8,7 @@ export default function Register() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [emailError, setEmailError] = useState("");
-
     const [message, setMessage] = useState("");
-
 
     const navigate = useNavigate()
 
@@ -33,7 +31,6 @@ export default function Register() {
             })
 
             const data = await response.json();
-            // console.log(data);
 
             if (response.ok) {
                 setMessage(data.message);

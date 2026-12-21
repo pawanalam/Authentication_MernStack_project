@@ -1,15 +1,14 @@
 const User = require("../models/schema")
+const bcrypt = require("bcrypt")
 
 // "/"
 const register = async (req, res) => {
 
     try {
-
-        // Receive data from frontend
         // console.log(req.body); // to check data in terminal
 
         // Get email from frontend using distructuring
-        let { email } = req.body;
+        let { name, email, password } = req.body;
 
         // if duplicatee email come 
         const checkEmail = await User.findOne({ email: email })
@@ -19,11 +18,20 @@ const register = async (req, res) => {
             // - Sends the response to the frontend.
             // - Immediately stops executing the current function.
             return res.status(409).json({
-                message: "Email already exists"
+                message: "This email already exists"
             })
         }
 
-        let data = new User(req.body);
+        // It controls how much computational work bcrypt performs when generating a password hash.
+        const salRount = 10;
+        const hashPassword = await bcrypt.hash(password, salRount);
+
+        // let data = new User(req.body);
+        let data = new User({
+            name: name,
+            email: email,
+            password: hashPassword
+        });
 
         // Save data in MongoDB
         await data.save();
@@ -56,14 +64,26 @@ const login = async (req, res) => {
         // const checkEmail = await User.findOne({ email: email });
         const userExist = await User.findOne({ email })
 
-        if (!userExist || userExist.password !== password) {
+        if (!userExist) {
+            return res.status(401).json({
+                message: "invalid email or password"
+            })
+        }
+
+        // Compare entered password with stored hash
+        const isPasswordMatch = await bcrypt.compare(
+            password,
+            userExist.password
+        );
+
+        if (!isPasswordMatch) {
             return res.status(401).json({
                 message: "invalid email or password"
             })
         }
 
         return res.status(200).json({
-            message: "Login successful",
+            message: "Login successfully",
             user: {
                 name: userExist.name,
                 email: userExist.email
@@ -110,6 +130,7 @@ const deleteUser = async (req, res) => {
 
         const user = await User.deleteOne({ _id: id });
 
+
         // {
         //     acknowledged: true, 
         //         deletedCount: 0 
@@ -122,7 +143,7 @@ const deleteUser = async (req, res) => {
             });
         }
 
-        return res.status(200).json({
+         res.status(200).json({
             message: "User deleted successfully"
         })
 
