@@ -100,9 +100,6 @@ export default function Home() {
         item.name.toLowerCase().includes(search.toLowerCase())
     );
 
-    console.log(filteredUsers);
-
-
     return (
         <main className="home-page">
             <header className="home-heading">
